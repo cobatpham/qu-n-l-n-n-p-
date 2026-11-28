@@ -3,1155 +3,220 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DELTASHOP VN - Shop Acc Delta Force Uy Tín</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <title>Góc Học Tập Lớp 10</title>
   <style>
-    @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
-    @keyframes shake { 0%,100% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-6deg) scale(1.05); } 75% { transform: rotate(6deg) scale(1.05); } }
-    .animate-marquee { display: inline-block; white-space: nowrap; animation: marquee 24s linear infinite; }
-    .animate-shake { animation: shake 0.4s ease-in-out infinite; }
-    .glass { background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(12px); }
-    .perspective { perspective: 900px; }
-    .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
-    .card-flipped .card-inner { transform: rotateY(180deg); }
-    .card-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-    .card-back { transform: rotateY(180deg); }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #020617; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 99px; }
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --accent: #38bdf8; --ok: #22c55e; --err: #ef4444; }
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 900px; margin: auto; }
+    h1 { text-align: center; color: var(--accent); margin-bottom: 16px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+    .tab-btn { background: var(--card); color: var(--text); border: 1px solid #334155; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 16px; }
+    .card h2 { margin-top: 0; font-size: 1.1rem; color: var(--accent); }
+    ul { padding-left: 20px; line-height: 1.6; }
+    .quiz-opt { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 10px; background: #0f172a; color: var(--text); border: 1px solid #475569; border-radius: 8px; cursor: pointer; }
+    .quiz-opt:hover { border-color: var(--accent); }
+    .timer { font-size: 2.5rem; font-weight: bold; text-align: center; margin: 10px 0; }
+    .btn { background: var(--accent); color: #0f172a; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .btn-row { display: flex; gap: 8px; justify-content: center; }
+    input[type="text"] { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: var(--text); margin-bottom: 8px; }
+    .todo-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #334155; }
+    .todo-item button { background: var(--err); color: #fff; border: none; border-radius: 4px; cursor: pointer; padding: 2px 8px; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950 min-h-screen flex flex-col">
+<body>
+  <div class="container">
+    <h1>Học Tập Lớp 10</h1>
+    <div class="tabs" id="tabs"></div>
 
-  <!-- LIVE TICKER -->
-  <div class="bg-emerald-500/10 border-b border-emerald-500/20 py-1.5 overflow-hidden text-[11px] font-bold text-emerald-400">
-    <div class="animate-marquee">
-      🔥 [SHOP] minh_df99 vừa mua Acc #101 M7 Spectrum (650.000đ) &nbsp;•&nbsp; 🎁 [TÚI MÙ 399K] kiet_s12 vừa nổ ACC SIÊU VIP Marshal &nbsp;•&nbsp; 🃏 [LẬT THẺ] nam_vn vừa lật trúng Acc Ngon M4A1 Cyber &nbsp;•&nbsp; ⚡ Đăng ký mới nhận ngay 50.000đ!
-    </div>
-  </div>
-
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 glass border-b border-slate-800/80 shadow-2xl">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-      <div onclick="go('home')" class="flex items-center gap-2.5 cursor-pointer group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 flex items-center justify-center font-black shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition">
-          <i class="fas fa-crosshairs text-lg"></i>
-        </div>
-        <div>
-          <span class="font-black text-base tracking-wider text-white">DELTA<span class="text-emerald-400">SHOP</span></span>
-          <span class="block text-[9px] text-emerald-400/80 font-bold uppercase tracking-widest">Garena VN • Auto 24/7</span>
-        </div>
-      </div>
-
-      <div id="auth-guest" class="flex items-center gap-2">
-        <button onclick="openAuth('login')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700 transition">Đăng Nhập</button>
-        <button onclick="openAuth('reg')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-400 text-slate-950 text-xs font-black shadow-lg shadow-emerald-500/20 hover:opacity-90 transition">Đăng Ký</button>
-      </div>
-
-      <div id="auth-user" class="hidden flex items-center gap-2">
-        <div class="hidden sm:block text-right mr-1">
-          <div id="user-name" class="text-xs font-black text-white"></div>
-          <div id="user-role-badge" class="text-[9px] font-bold text-slate-400 uppercase">Thành viên</div>
-        </div>
-        <button onclick="go('topup')" class="bg-slate-900 border border-emerald-500/40 px-3 py-1.5 rounded-xl text-xs font-black text-emerald-400 flex items-center gap-1.5 hover:bg-emerald-500/10 transition">
-          <i class="fas fa-wallet"></i><span id="user-balance">0đ</span>
-        </button>
-        <button onclick="doLogout()" title="Đăng xuất" class="p-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 hover:bg-red-500/20 text-xs transition"><i class="fas fa-sign-out-alt"></i></button>
-      </div>
-    </div>
-
-    <!-- NAV -->
-    <nav class="bg-slate-900/90 border-t border-slate-800/80">
-      <div class="max-w-5xl mx-auto px-2 flex justify-start sm:justify-center gap-1.5 sm:gap-5 py-2 text-xs font-bold text-slate-400 overflow-x-auto">
-        <button data-nav="home" onclick="go('home')" class="nav-btn px-2.5 py-1.5 rounded-lg hover:text-emerald-400 transition whitespace-nowrap"><i class="fas fa-store mr-1.5 text-emerald-400"></i>Shop Acc</button>
-        <button data-nav="wheel" onclick="go('wheel')" class="nav-btn px-2.5 py-1.5 rounded-lg hover:text-amber-400 transition whitespace-nowrap"><i class="fas fa-dharmachakra mr-1.5 text-amber-400"></i>Vòng Quay</button>
-        <button data-nav="bag" onclick="go('bag')" class="nav-btn px-2.5 py-1.5 rounded-lg hover:text-fuchsia-400 transition whitespace-nowrap"><i class="fas fa-gift mr-1.5 text-fuchsia-400"></i>Túi Mù</button>
-        <button data-nav="card" onclick="go('card')" class="nav-btn px-2.5 py-1.5 rounded-lg hover:text-sky-400 transition whitespace-nowrap"><i class="fas fa-layer-group mr-1.5 text-sky-400"></i>Lật Thẻ</button>
-        <button data-nav="topup" onclick="go('topup')" class="nav-btn px-2.5 py-1.5 rounded-lg hover:text-yellow-400 transition whitespace-nowrap"><i class="fas fa-qrcode mr-1.5 text-yellow-400"></i>Nạp Tiền</button>
-        <button data-nav="history" onclick="go('history')" class="nav-btn px-2.5 py-1.5 rounded-lg hover:text-cyan-400 transition whitespace-nowrap"><i class="fas fa-key mr-1.5 text-cyan-400"></i>Đã Mua</button>
-        <button id="nav-admin" data-nav="admin" onclick="go('admin')" class="nav-btn hidden px-2.5 py-1.5 rounded-lg text-amber-400 hover:bg-amber-500/10 transition whitespace-nowrap"><i class="fas fa-crown mr-1.5"></i>Admin</button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- MAIN -->
-  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
-
-    <!-- PAGE: HOME -->
-    <section id="page-home" class="space-y-6">
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950/50 to-slate-900 border border-emerald-500/30 p-6 shadow-2xl">
-        <div class="absolute -right-10 -top-10 w-52 h-52 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div class="space-y-2 max-w-xl">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-black text-emerald-400 uppercase tracking-widest">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Season 12: Aurora Ready
-            </span>
-            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">HỆ THỐNG BÁN ACC <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">DELTA FORCE VN</span></h1>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Mua acc tự động • Vòng quay X1/X10 • Xé Túi Mù • Lật Thẻ Nhân Phẩm • Đăng ký mới tặng <b class="text-emerald-400">50.000đ</b>!</p>
-          </div>
-          <div class="grid grid-cols-3 gap-2.5 text-center shrink-0">
-            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
-              <div id="stat-avail" class="text-lg font-black text-emerald-400">6</div>
-              <div class="text-[10px] text-slate-400 font-bold uppercase">Acc Sẵn</div>
-            </div>
-            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
-              <div class="text-lg font-black text-amber-400">2.1K+</div>
-              <div class="text-[10px] text-slate-400 font-bold uppercase">Đã Bán</div>
-            </div>
-            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
-              <div class="text-lg font-black text-cyan-400">24/7</div>
-              <div class="text-[10px] text-slate-400 font-bold uppercase">Uy Tín</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FILTERS -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-        <div class="relative">
-          <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"></i>
-          <input id="f-search" oninput="renderShop()" type="text" placeholder="Tìm skin, mã acc, đồ đỏ..." class="w-full pl-9 pr-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-emerald-500">
-        </div>
-        <select id="f-rank" onchange="renderShop()" class="p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-200 font-bold focus:outline-none focus:border-emerald-500">
-          <option value="all">🏆 Tất cả Rank</option>
-          <option value="Marshal">Marshal (Thống Soái)</option>
-          <option value="General">General (Tướng Quân)</option>
-          <option value="Colonel">Colonel (Đại Tá)</option>
-          <option value="Platinum">Platinum (Bạch Kim)</option>
-        </select>
-        <select id="f-price" onchange="renderShop()" class="p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-200 font-bold focus:outline-none focus:border-emerald-500">
-          <option value="all">💰 Tất cả mức giá</option>
-          <option value="low">Dưới 200.000đ</option>
-          <option value="mid">200.000đ - 500.000đ</option>
-          <option value="high">Trên 500.000đ</option>
-        </select>
-      </div>
-
-      <div id="accounts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- PAGE: WHEEL -->
-    <section id="page-wheel" class="hidden space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div class="lg:col-span-7 bg-slate-900 border border-amber-500/30 rounded-3xl p-6 text-center space-y-5 shadow-2xl">
-          <div class="space-y-1">
-            <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/30 text-[10px] font-black text-amber-400 uppercase tracking-widest">Vòng Quay Siêu Tốc</span>
-            <h2 class="text-xl font-black text-white">VÒNG QUAY ACC <span class="text-amber-400">DELTA FORCE</span></h2>
-            <p class="text-xs text-slate-400">Thử vận may săn ngay <b class="text-amber-400">ACC VIP M7 SPECTRUM + DARK STAR</b> cực hiếm!</p>
-          </div>
-
-          <div class="relative w-[300px] h-[300px] mx-auto my-2">
-            <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-amber-400 drop-shadow-[0_2px_6px_rgba(245,158,11,0.8)]">
-              <i class="fas fa-caret-down text-4xl"></i>
-            </div>
-            <canvas id="wheel-canvas" width="300" height="300" class="rounded-full border-4 border-amber-500/60 shadow-[0_0_35px_rgba(245,158,11,0.2)]" style="transition: transform 4s cubic-bezier(0.15, 0.85, 0.15, 1);"></canvas>
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-slate-950 border-4 border-amber-400 flex items-center justify-center font-black text-amber-400 text-xs shadow-xl z-10">
-              VIP
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
-            <button id="btn-spin-1" onclick="doSpinWheel(1)" class="py-3.5 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-400 font-black text-xs active:scale-95 transition">
-              <i class="fas fa-play mr-1"></i>QUAY 1 VÒNG<span class="block text-[10px] text-slate-300 font-bold mt-0.5">20.000đ</span>
-            </button>
-            <button id="btn-spin-10" onclick="doSpinWheel(10)" class="py-3.5 px-3 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/25 hover:opacity-95 active:scale-95 transition">
-              <i class="fas fa-bolt mr-1"></i>QUAY 10 VÒNG<span class="block text-[10px] text-slate-900 font-extrabold mt-0.5">200.000đ</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4">
-          <h3 class="font-black text-sm text-white flex items-center gap-2"><i class="fas fa-trophy text-amber-400"></i>Lịch Sử Quay Gần Đây</h3>
-          <div id="spin-history" class="space-y-2.5 max-h-[390px] overflow-y-auto pr-1"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE: BLIND BAG -->
-    <section id="page-bag" class="hidden space-y-5">
-      <div class="bg-gradient-to-r from-slate-900 via-fuchsia-950/40 to-slate-900 border border-fuchsia-500/30 rounded-3xl p-5">
-        <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-500/30 text-[10px] font-black text-fuchsia-400 uppercase tracking-widest">Xé Túi Mù Delta Force</span>
-        <h2 class="text-xl font-black text-white mt-1">TÚI MÙ NHÂN PHẨM <span class="text-fuchsia-400">99K • 199K • 299K • 399K</span></h2>
-        <p class="text-xs text-slate-400 mt-0.5">Cơ hội nổ <b class="text-amber-400">ACC SIÊU VIP ĐỒ ĐỎ & M7 SPECTRUM</b> • Giá túi càng cao acc càng chất!</p>
-      </div>
-
-      <div id="bag-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-
-      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-3">
-        <h3 class="font-black text-sm text-white flex items-center gap-2"><i class="fas fa-box-open text-fuchsia-400"></i>Lịch Sử Xé Túi Mù</h3>
-        <div id="bag-history" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto pr-1"></div>
-      </div>
-    </section>
-
-    <!-- PAGE: LẬT THẺ -->
-    <section id="page-card" class="hidden space-y-5">
-      <div class="bg-gradient-to-r from-slate-900 via-sky-950/50 to-slate-900 border border-sky-500/30 rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-500/30 text-[10px] font-black text-sky-400 uppercase tracking-widest">Minigame Chọn Thẻ Bài</span>
-          <h2 class="text-xl font-black text-white mt-1">LẬT THẺ NHẬN ACC <span class="text-sky-400">(50.000Đ / LẬT)</span></h2>
-          <p class="text-xs text-slate-400 mt-0.5">Chọn 1 trong 6 lá bài úp để rinh về <b class="text-amber-400">Acc Ngon</b> • <b class="text-emerald-400">Acc Bình Thường</b> • <b class="text-slate-300">Acc Cùi</b></p>
-        </div>
-        <button onclick="resetCards()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs shrink-0 transition">
-          <i class="fas fa-shuffle mr-1.5"></i>XÁO THẺ MỚI
-        </button>
-      </div>
-
-      <div id="card-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
-
-      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-3">
-        <h3 class="font-black text-sm text-white flex items-center gap-2"><i class="fas fa-layer-group text-sky-400"></i>Lịch Sử Lật Thẻ</h3>
-        <div id="card-history" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto pr-1"></div>
-      </div>
-    </section>
-
-    <!-- PAGE: TOPUP -->
-    <section id="page-topup" class="hidden space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4">
-          <h2 class="font-black text-emerald-400 text-sm flex items-center gap-2"><i class="fas fa-qrcode"></i>Quét Mã VietQR (MB Bank)</h2>
-          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex flex-col items-center text-center space-y-3">
-            <div class="bg-white p-2.5 rounded-2xl shadow-xl">
-              <img id="qr-img" src="" alt="VietQR MB Bank" class="w-52 h-52 object-contain rounded-lg">
-            </div>
-            <div class="w-full bg-slate-900/90 border border-slate-800 rounded-xl p-3 text-xs space-y-1.5">
-              <div class="flex justify-between"><span class="text-slate-400">Ngân hàng:</span><b class="text-white">MB Bank (Quân Đội)</b></div>
-              <div class="flex justify-between"><span class="text-slate-400">Chủ TK:</span><b class="text-emerald-400">DINH HOANG MANH</b></div>
-              <div class="flex justify-between items-center">
-                <span class="text-slate-400">Số TK:</span>
-                <div class="flex items-center gap-1.5">
-                  <b class="text-amber-400 tracking-wider">0399922379</b>
-                  <button onclick="copyText('0399922379')" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300"><i class="fas fa-copy"></i></button>
-                </div>
-              </div>
-              <div class="flex justify-between items-center pt-1 border-t border-slate-800">
-                <span class="text-slate-400">Nội dung CK:</span>
-                <div class="flex items-center gap-1.5">
-                  <b id="qr-memo" class="text-cyan-400 bg-slate-950 px-2 py-0.5 rounded border border-cyan-500/30">NAPTIEN</b>
-                  <button onclick="copyText(document.getElementById('qr-memo').innerText)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300"><i class="fas fa-copy"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 space-y-5">
-          <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4 text-xs">
-            <h2 class="font-black text-white text-sm flex items-center gap-2"><i class="fas fa-coins text-yellow-400"></i>Tạo Lệnh Nạp Tiền (50K - 1 Tỷ)</h2>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="setAmt(50000)" class="py-2 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500 font-bold text-slate-200">50K</button>
-              <button type="button" onclick="setAmt(100000)" class="py-2 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500 font-bold text-slate-200">100K</button>
-              <button type="button" onclick="setAmt(200000)" class="py-2 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500 font-bold text-slate-200">200K</button>
-              <button type="button" onclick="setAmt(500000)" class="py-2 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500 font-bold text-slate-200">500K</button>
-              <button type="button" onclick="setAmt(1000000)" class="py-2 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500 font-bold text-slate-200">1 Triệu</button>
-              <button type="button" onclick="setAmt(5000000)" class="py-2 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500 font-bold text-slate-200">5 Triệu</button>
-            </div>
-            <form onsubmit="doCreateTopup(event)" class="space-y-3">
-              <div>
-                <label class="block text-slate-400 font-bold mb-1">Số tiền nạp (VNĐ):</label>
-                <input type="number" id="topup-amount" oninput="updateQR()" min="50000" max="1000000000" step="1000" required placeholder="Nhập từ 50.000 đến 1.000.000.000" class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-emerald-400 font-black text-sm focus:outline-none focus:border-emerald-500">
-              </div>
-              <p class="text-[11px] text-slate-400"><i class="fas fa-info-circle text-emerald-400 mr-1"></i>Chuyển khoản đúng nội dung rồi bấm xác nhận để Admin duyệt cộng tiền.</p>
-              <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20">
-                XÁC NHẬN ĐÃ CHUYỂN KHOẢN
-              </button>
-            </form>
-          </div>
-
-          <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-3">
-            <h3 class="font-black text-xs text-slate-300 uppercase tracking-wider">Lịch Sử Nạp Của Bạn</h3>
-            <div id="topup-history" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE: HISTORY -->
-    <section id="page-history" class="hidden space-y-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4">
-        <h2 class="font-black text-white text-sm flex items-center gap-2"><i class="fas fa-key text-cyan-400"></i>Kho Tài Khoản Đã Mua, Quay, Túi Mù & Lật Thẻ</h2>
-        <div id="purchased-logs" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-      </div>
-    </section>
-
-    <!-- PAGE: ADMIN -->
-    <section id="page-admin" class="hidden space-y-4">
-      <div class="flex flex-wrap gap-2">
-        <button onclick="switchAdmTab('topups')" id="admtab-topups" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs"><i class="fas fa-check-double mr-1.5"></i>Duyệt Nạp Tiền</button>
-        <button onclick="switchAdmTab('accs')" id="admtab-accs" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 font-bold text-xs"><i class="fas fa-gamepad mr-1.5"></i>Quản Lý Acc</button>
-        <button onclick="switchAdmTab('users')" id="admtab-users" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 font-bold text-xs"><i class="fas fa-users mr-1.5"></i>Thành Viên</button>
-      </div>
-
-      <div id="adm-panel-topups" class="bg-slate-900 border border-amber-500/30 rounded-3xl p-5 space-y-3 text-xs">
-        <h2 class="font-black text-amber-400 text-sm">Danh Sách Đơn Nạp Chờ Duyệt</h2>
-        <div id="admin-topup-list" class="space-y-2.5"></div>
-      </div>
-
-      <div id="adm-panel-accs" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
-        <div class="lg:col-span-5 bg-slate-900 border border-amber-500/30 rounded-3xl p-5 space-y-3">
-          <h2 class="font-black text-amber-400 text-sm">Đăng Bán Acc Mới</h2>
-          <form onsubmit="doAddAcc(event)" class="space-y-2.5">
-            <input type="text" id="adm-title" required placeholder="Tiêu đề Acc (VD: Acc M7 Spectrum)..." class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white">
-            <div class="grid grid-cols-2 gap-2">
-              <input type="number" id="adm-price" required placeholder="Giá (VNĐ)..." class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-emerald-400 font-bold">
-              <select id="adm-rank" class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold">
-                <option value="Marshal">Marshal</option>
-                <option value="General">General</option>
-                <option value="Colonel">Colonel</option>
-                <option value="Platinum">Platinum</option>
-              </select>
-            </div>
-            <input type="text" id="adm-skins" required placeholder="Skin / Đồ đỏ / Tekniq..." class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white">
-            <input type="text" id="adm-user" required placeholder="Tài khoản Garena..." class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white">
-            <input type="text" id="adm-pass" required placeholder="Mật khẩu Garena..." class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white">
-            <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 text-slate-950 font-black">ĐĂNG LÊN SHOP</button>
-          </form>
-        </div>
-        <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-3">
-          <h2 class="font-black text-white text-sm">Kho Acc Hiện Có</h2>
-          <div id="admin-acc-list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
-        </div>
-      </div>
-
-      <div id="adm-panel-users" class="hidden bg-slate-900 border border-amber-500/30 rounded-3xl p-5 space-y-3 text-xs">
-        <h2 class="font-black text-amber-400 text-sm">Quản Lý Thành Viên & Số Dư</h2>
-        <div id="admin-user-list" class="space-y-2.5"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-slate-900 py-5 text-center text-[11px] text-slate-500">
-    DELTASHOP VN © 2026 • Hệ thống giao dịch tài khoản Delta Force Garena VN
-  </footer>
-
-  <!-- AUTH MODAL -->
-  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 w-full max-w-xs rounded-3xl p-5 relative space-y-4 shadow-2xl">
-      <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fas fa-times"></i></button>
-      <div class="flex gap-4 border-b border-slate-800 pb-3 text-xs font-black">
-        <button id="tab-l" onclick="openAuth('login')" class="text-emerald-400">ĐĂNG NHẬP</button>
-        <button id="tab-r" onclick="openAuth('reg')" class="text-slate-400">ĐĂNG KÝ</button>
-      </div>
-      <form id="form-l" onsubmit="doLogin(event)" class="space-y-3 text-xs">
-        <input type="text" id="l-u" required placeholder="Tên đăng nhập..." class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white">
-        <input type="password" id="l-p" required placeholder="Mật khẩu..." class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white">
-        <button type="submit" class="w-full py-3 bg-emerald-500 text-slate-950 font-black rounded-xl">ĐĂNG NHẬP</button>
-      </form>
-      <form id="form-r" onsubmit="doReg(event)" class="hidden space-y-3 text-xs">
-        <input type="text" id="r-u" required placeholder="Tạo tên đăng nhập..." class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white">
-        <input type="password" id="r-p" required placeholder="Tạo mật khẩu..." class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white">
-        <button type="submit" class="w-full py-3 bg-emerald-500 text-slate-950 font-black rounded-xl">ĐĂNG KÝ (+50.000Đ)</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- BAG OPENING OVERLAY -->
-  <div id="bag-anim-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="text-center space-y-4">
-      <div class="w-28 h-28 mx-auto rounded-3xl bg-gradient-to-br from-fuchsia-500 to-amber-400 flex items-center justify-center text-5xl text-slate-950 shadow-[0_0_50px_rgba(217,70,239,0.5)] animate-shake">
-        <i class="fas fa-gift"></i>
-      </div>
-      <div id="bag-anim-text" class="text-sm font-black text-fuchsia-300 tracking-wider uppercase">ĐANG XÉ TÚI MÙ...</div>
-    </div>
-  </div>
-
-  <!-- REWARD MODAL -->
-  <div id="reward-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-amber-500/50 w-full max-w-md rounded-3xl p-5 text-center space-y-4 shadow-2xl">
-      <div id="rw-icon" class="text-4xl">🎉</div>
+    <div class="grid">
       <div>
-        <h3 id="rw-title" class="text-base font-black text-emerald-400"></h3>
-        <p id="rw-sub" class="text-[11px] text-slate-400 mt-0.5"></p>
+        <div class="card">
+          <h2 id="subj-title">Kiến thức trọng tâm</h2>
+          <ul id="formula-list"></ul>
+        </div>
+
+        <div class="card">
+          <h2>Trắc nghiệm nhanh</h2>
+          <p id="quiz-q"></p>
+          <div id="quiz-opts"></div>
+          <p id="quiz-res" style="font-weight:bold;"></p>
+          <button class="btn" onclick="nextQuiz()">Câu tiếp theo</button>
+        </div>
       </div>
-      <div id="rw-list" class="space-y-2 max-h-72 overflow-y-auto pr-1 text-left"></div>
-      <button onclick="closeModal('reward-modal')" class="w-full py-3 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">NHẬN ACC & ĐÓNG</button>
+
+      <div>
+        <div class="card">
+          <h2>Pomodoro Tập Trung</h2>
+          <div class="timer" id="timer">25:00</div>
+          <div class="btn-row">
+            <button class="btn" onclick="startTimer()">Chạy</button>
+            <button class="btn" onclick="resetTimer()">Reset</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Bài tập cần làm</h2>
+          <input type="text" id="todo-input" placeholder="Nhập bài tập rồi bấm Thêm...">
+          <button class="btn" style="width:100%" onclick="addTodo()">Thêm</button>
+          <div id="todo-list" style="margin-top:10px;"></div>
+        </div>
+      </div>
     </div>
   </div>
-
-  <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 border border-emerald-500/50 text-xs font-bold text-white shadow-2xl flex items-center gap-2"></div>
 
   <script>
-    const K = { U: 'df_pro_u', A: 'df_pro_a', T: 'df_pro_t', S: 'df_pro_s', B: 'df_pro_b', CD: 'df_pro_cd', C: 'df_pro_c' };
-    const VIP_RATE_USER = 1 / 100000;
-    const VIP_RATE_ADMIN = 0.5;
-
-    const DEFAULT_ACCS = [
-      { id: '101', title: 'Acc VIP M7 Spectrum + Dao Dark Star', rank: 'Marshal', price: 650000, skins: 'M7 Spectrum S2, Dao Dark Star, 28M Tekniq', user: 'df_marshal01', pass: 'Delta@2026', sold: false, color: '#10b981' },
-      { id: '102', title: 'Acc Đồ Đỏ Zero Dam + Full Đặc Nhiệm', rank: 'Marshal', price: 480000, skins: 'Kho 12 Đồ Đỏ, M4A1 Cyber, 18M Tekniq', user: 'df_zerodam02', pass: 'Zero#9988', sold: false, color: '#f59e0b' },
-      { id: '103', title: 'Acc General M416 + AWM Bạc', rank: 'General', price: 320000, skins: 'M416 Tactical, AWM Frost, 10M Tekniq', user: 'df_gen03', pass: 'Gen@7766', sold: false, color: '#06b6d4' },
-      { id: '104', title: 'Acc Săn Loot Layali Trắng Thông Tin', rank: 'Colonel', price: 210000, skins: 'AUG Neon, Giáp 6 Full Kho, 9M Tekniq', user: 'df_layali04', pass: 'Layali#123', sold: false, color: '#8b5cf6' },
-      { id: '105', title: 'Acc Cày Rank S12 Giá Học Sinh', rank: 'Platinum', price: 120000, skins: 'SCAR-H Carbon, 4M Tekniq, Mở Full Map', user: 'df_plat05', pass: 'Plat@456', sold: false, color: '#3b82f6' },
-      { id: '106', title: 'Acc Khởi Nghiệp Trắng Info + 2M Tekniq', rank: 'Platinum', price: 80000, skins: 'Full Súng Cơ Bản, 2M Tekniq', user: 'df_newbie06', pass: 'New@789', sold: false, color: '#ec4899' }
-    ];
-
-    const WHEEL_SLICES = [
-      { label: 'ACC VIP ★', vip: true, bg: '#f59e0b', fg: '#020617' },
-      { label: 'Acc Cùi', vip: false, bg: '#0f172a', fg: '#94a3b8' },
-      { label: 'Acc Thường', vip: false, bg: '#1e293b', fg: '#cbd5e1' },
-      { label: 'Acc Cùi', vip: false, bg: '#0f172a', fg: '#94a3b8' },
-      { label: 'Acc Thường', vip: false, bg: '#1e293b', fg: '#cbd5e1' },
-      { label: 'Acc Cùi', vip: false, bg: '#0f172a', fg: '#94a3b8' },
-      { label: 'Acc Thường', vip: false, bg: '#1e293b', fg: '#cbd5e1' },
-      { label: 'Acc Cùi', vip: false, bg: '#0f172a', fg: '#94a3b8' },
-      { label: 'Acc Thường', vip: false, bg: '#1e293b', fg: '#cbd5e1' },
-      { label: 'Acc Cùi', vip: false, bg: '#0f172a', fg: '#94a3b8' }
-    ];
-
-    const BLIND_BAGS = [
-      {
-        id: 'bag99', name: 'TÚI MÙ 99K', tag: 'Tân Binh', price: 99000, ngonRate: 0.25,
-        border: 'border-cyan-500/40', grad: 'from-cyan-500 to-blue-500', text: 'text-cyan-400',
-        perks: ['Cơ hội nổ Acc Siêu VIP Đồ Đỏ', 'Có tỷ lệ ra Acc Ngon Có Skin', 'Acc Trắng Info Sẵn Cày Rank'],
-        svipPool: ['SIÊU VIP M7 Spectrum + Kho Đồ Đỏ Zero Dam', 'SIÊU VIP Marshal + Dao Dark Star'],
-        ngonPool: ['Acc Ngon Colonel + M416 Tactical', 'Acc Ngon + 8M Tekniq & Giáp 5'],
-        normPool: ['Acc Thường Platinum + 2M Tekniq', 'Acc Trắng Info S12 Cơ Bản']
+    const data = {
+      "Toán": {
+        notes: [
+          "Định lý Côsin: a² = b² + c² - 2bc·cos(A)",
+          "Định lý Sin: a/sinA = b/sinB = c/sinC = 2R",
+          "Tích vô hướng: u·v = |u|·|v|·cos(u, v)",
+          "Đỉnh Parabol y = ax² + bx + c: I(-b/2a ; -Δ/4a)"
+        ],
+        quiz: [
+          { q: "Giá trị của sin(90°) là bao nhiêu?", opts: ["0", "1", "-1", "0.5"], ans: 1 },
+          { q: "Hàm số y = x² - 4x + 3 có trục đối xứng là?", opts: ["x = 2", "x = -2", "x = 4", "x = 1"], ans: 0 }
+        ]
       },
-      {
-        id: 'bag199', name: 'TÚI MÙ 199K', tag: 'Đặc Nhiệm', price: 199000, ngonRate: 0.40,
-        border: 'border-emerald-500/40', grad: 'from-emerald-500 to-teal-400', text: 'text-emerald-400',
-        perks: ['Cơ hội nổ Acc Siêu VIP Full Skin', 'Dễ trúng Acc Ngon Colonel - General', 'Kho Tekniq & Trang Bị Sẵn Chiến'],
-        svipPool: ['SIÊU VIP M7 Spectrum S2 + 25M Tekniq', 'SIÊU VIP Marshal Full Đặc Nhiệm + Dark Star'],
-        ngonPool: ['Acc Ngon General + AUG Neon', 'Acc Ngon Kho 5 Đồ Đỏ + 10M Tekniq'],
-        normPool: ['Acc Thường Colonel + 5M Tekniq', 'Acc Thường SCAR-H Carbon']
+      "Lý": {
+        notes: [
+          "Vận tốc chuyển động biến đổi đều: v = v₀ + a·t",
+          "Quãng đường: d = v₀·t + ½·a·t²",
+          "Định luật II Newton: F = m·a",
+          "Rơi tự do: h = ½·g·t² ; v = g·t"
+        ],
+        quiz: [
+          { q: "Vật rơi tự do từ độ cao 45m (g = 10 m/s²), thời gian rơi là?", opts: ["2s", "3s", "4.5s", "9s"], ans: 1 },
+          { q: "Đơn vị của lực trong hệ SI là gì?", opts: ["Joule (J)", "Watt (W)", "Newton (N)", "Pascal (Pa)"], ans: 2 }
+        ]
       },
-      {
-        id: 'bag299', name: 'TÚI MÙ 299K', tag: 'Săn Đồ Đỏ', price: 299000, ngonRate: 0.55,
-        border: 'border-fuchsia-500/40', grad: 'from-fuchsia-500 to-purple-500', text: 'text-fuchsia-400',
-        perks: ['Cơ hội nổ Acc Siêu VIP Marshal', 'Ưu tiên Acc Ngon General + Giáp 6', 'Mở Sẵn Nhiều Map & Súng Hot'],
-        svipPool: ['SIÊU VIP Marshal Full M7 + Dao Dark Star', 'SIÊU VIP 20 Đồ Đỏ + 35M Tekniq'],
-        ngonPool: ['Acc Ngon General + AWM Frost + 14M Tekniq', 'Acc Ngon Full Giáp 6 + M4A1 Cyber'],
-        normPool: ['Acc Thường Colonel + 8M Tekniq', 'Acc Thường Mở Full Map Layali']
+      "Hóa": {
+        notes: [
+          "Số khối: A = Z + N (Z = số p = số e)",
+          "Số mol: n = m / M = V(đkc) / 24,79",
+          "Nồng độ mol: C_M = n / V (lít)",
+          "Liên kết ion: Kim loại điển hình + Phi kim điển hình"
+        ],
+        quiz: [
+          { q: "Ở điều kiện chuẩn (25°C, 1 bar), 1 mol khí có thể tích là?", opts: ["22,4 lít", "24,79 lít", "24 lít", "25 lít"], ans: 1 },
+          { q: "Nguyên tử X có Z = 11 (Na) thuộc nhóm nào?", opts: ["IA", "IIA", "IIIA", "VIIA"], ans: 0 }
+        ]
       },
-      {
-        id: 'bag399', name: 'TÚI MÙ 399K', tag: 'Thượng Lưu', price: 399000, ngonRate: 0.70,
-        border: 'border-amber-500/50', grad: 'from-amber-500 to-yellow-400', text: 'text-amber-400',
-        perks: ['Cơ hội nổ Siêu VIP Max Kho', 'Tỷ lệ cao ra Acc Ngon Rank Cao', 'Kho Đồ Đỏ & Tekniq Cực Khủng'],
-        svipPool: ['SIÊU VIP MAX KHO M7 Spectrum + Dark Star + 50M Tekniq', 'SIÊU VIP Marshal 30 Đồ Đỏ Full Súng'],
-        ngonPool: ['Acc Ngon Marshal + M416 + 18M Tekniq', 'Acc Ngon General 10 Đồ Đỏ + 16M Tekniq'],
-        normPool: ['Acc Thường General + 12M Tekniq', 'Acc Thường Full Đặc Nhiệm S12']
+      "Tin": {
+        notes: [
+          "1 Byte = 8 bit; 1 KB = 1024 Byte",
+          "Python: input() luôn trả về kiểu chuỗi (str)",
+          "Vòng lặp for i in range(n) chạy từ 0 đến n - 1",
+          "Kiểu dữ liệu cơ bản: int, float, str, bool, list"
+        ],
+        quiz: [
+          { q: "Trong Python, lệnh nào dùng để xuất dữ liệu ra màn hình?", opts: ["echo()", "console.log()", "print()", "write()"], ans: 2 },
+          { q: "Kết quả của 10 // 3 trong Python là?", opts: ["3.33", "3", "1", "4"], ans: 1 }
+        ]
+      },
+      "Anh": {
+        notes: [
+          "Hiện tại đơn: S + V(s/es) (thói quen, sự thật)",
+          "Hiện tại tiếp diễn: S + am/is/are + V-ing (đang diễn ra)",
+          "Câu bị động: S + be + V3/ed (+ by O)",
+          "Tương lai gần: S + am/is/are + going to + V0"
+        ],
+        quiz: [
+          { q: "She ___ to school every day.", opts: ["go", "goes", "going", "went"], ans: 1 },
+          { q: "Dạng bị động của 'They built this house' là?", opts: ["This house was built", "This house is built", "This house built", "This house were built"], ans: 0 }
+        ]
       }
-    ];
+    };
 
-    let wheelRot = 0, isSpinning = false, isOpeningBag = false, cardLocked = false, toastTimer = null;
+    let currentSubj = "Toán", qIdx = 0;
 
-    const get = (k) => JSON.parse(localStorage.getItem(k)) || [];
-    const set = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-    const curr = () => get(K.U).find(x => x.u === localStorage.getItem(K.C)) || null;
-    const vnd = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
-    const getVipRate = (u) => (u && u.role === 'admin') ? VIP_RATE_ADMIN : VIP_RATE_USER;
-
-    function toast(msg, err = false) {
-      const el = document.getElementById('toast');
-      el.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 border ${err ? 'border-red-500/60' : 'border-emerald-500/60'} text-xs font-bold text-white shadow-2xl flex items-center gap-2`;
-      el.innerHTML = `<i class="fas ${err ? 'fa-exclamation-circle text-red-400' : 'fa-check-circle text-emerald-400'}"></i><span>${msg}</span>`;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
-    }
-
-    function copyText(txt) {
-      navigator.clipboard.writeText(txt).then(() => toast('Đã copy: ' + txt)).catch(() => toast('Không thể copy tự động', true));
-    }
-
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-    function init() {
-      if (!localStorage.getItem(K.U)) set(K.U, [{ u: 'admin', p: '123456', bal: 5000000, role: 'admin', bought: [] }]);
-      if (!localStorage.getItem(K.A)) set(K.A, DEFAULT_ACCS);
-      if (!localStorage.getItem(K.T)) set(K.T, []);
-      if (!localStorage.getItem(K.S)) set(K.S, []);
-      if (!localStorage.getItem(K.B)) set(K.B, []);
-      if (!localStorage.getItem(K.CD)) set(K.CD, []);
-      drawWheel();
-      renderBags();
-      resetCards();
-      renderAll();
-    }
-
-    function openAuth(mode) {
-      document.getElementById('auth-modal').classList.remove('hidden');
-      const isL = mode === 'login';
-      document.getElementById('form-l').classList.toggle('hidden', !isL);
-      document.getElementById('form-r').classList.toggle('hidden', isL);
-      document.getElementById('tab-l').className = isL ? 'text-emerald-400' : 'text-slate-400';
-      document.getElementById('tab-r').className = !isL ? 'text-emerald-400' : 'text-slate-400';
-    }
-
-    function doReg(e) {
-      e.preventDefault();
-      const u = document.getElementById('r-u').value.trim().toLowerCase();
-      const p = document.getElementById('r-p').value.trim();
-      if (u.length < 3) return toast('Tên tài khoản tối thiểu 3 ký tự!', true);
-      const users = get(K.U);
-      if (users.some(x => x.u === u)) return toast('Tài khoản đã tồn tại!', true);
-      users.push({ u, p, bal: 50000, role: 'member', bought: [] });
-      set(K.U, users);
-      localStorage.setItem(K.C, u);
-      e.target.reset();
-      closeModal('auth-modal');
-      renderAll();
-      toast('Đăng ký thành công! Tặng 50.000đ vào ví.');
-    }
-
-    function doLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById('l-u').value.trim().toLowerCase();
-      const p = document.getElementById('l-p').value.trim();
-      const found = get(K.U).find(x => x.u === u && x.p === p);
-      if (!found) return toast('Sai tài khoản hoặc mật khẩu!', true);
-      localStorage.setItem(K.C, found.u);
-      e.target.reset();
-      closeModal('auth-modal');
-      renderAll();
-      toast('Chào mừng ' + found.u + ' quay lại!');
-    }
-
-    function doLogout() {
-      localStorage.removeItem(K.C);
-      go('home');
-      renderAll();
-      toast('Đã đăng xuất.');
-    }
-
-    function go(p) {
-      const u = curr();
-      if (['topup', 'history', 'wheel', 'bag', 'card'].includes(p) && !u) return openAuth('login');
-      if (p === 'admin' && (!u || u.role !== 'admin')) return toast('Chỉ Admin mới vào được!', true);
-      ['home', 'wheel', 'bag', 'card', 'topup', 'history', 'admin'].forEach(id => document.getElementById('page-' + id).classList.add('hidden'));
-      document.getElementById('page-' + p).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('bg-slate-800', b.dataset.nav === p));
-      if (p === 'topup') {
-        document.getElementById('qr-memo').innerText = 'NAPTIEN ' + u.u.toUpperCase();
-        updateQR();
-        renderTopupHistory();
-      }
-      if (p === 'wheel') renderSpinHistory();
-      if (p === 'bag') renderBagHistory();
-      if (p === 'card') renderCardHistory();
-      if (p === 'history') renderHistory();
-      if (p === 'admin') renderAdmin();
-    }
-
-    function accThumb(a) {
-      const c = a.color || '#10b981';
-      return `<svg viewBox="0 0 320 120" class="w-full h-28 rounded-xl bg-slate-950 border border-slate-800/80">
-        <defs><linearGradient id="g${a.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c}" stop-opacity="0.35"/><stop offset="100%" stop-color="#020617" stop-opacity="0.95"/></linearGradient></defs>
-        <rect width="320" height="120" fill="url(#g${a.id})"/>
-        <path d="M0 95 L90 95 L110 75 L320 75" stroke="${c}" stroke-opacity="0.3" fill="none" stroke-width="1.5"/>
-        <circle cx="275" cy="30" r="38" fill="${c}" fill-opacity="0.12"/>
-        <text x="16" y="34" fill="${c}" font-size="11" font-weight="900" font-family="sans-serif" letter-spacing="2">DELTA FORCE • #${a.id}</text>
-        <text x="16" y="64" fill="#ffffff" font-size="18" font-weight="900" font-family="sans-serif">RANK: ${(a.rank || 'VIP').toUpperCase()}</text>
-        <text x="16" y="106" fill="#94a3b8" font-size="10" font-weight="700" font-family="sans-serif">GARENA VN • TRẮNG THÔNG TIN</text>
-      </svg>`;
-    }
-
-    function renderAll() {
-      const u = curr();
-      document.getElementById('auth-guest').classList.toggle('hidden', !!u);
-      document.getElementById('auth-user').classList.toggle('hidden', !u);
-      document.getElementById('nav-admin').classList.toggle('hidden', !(u && u.role === 'admin'));
-      if (u) {
-        document.getElementById('user-name').innerText = u.u;
-        document.getElementById('user-role-badge').innerText = u.role === 'admin' ? '👑 Administrator' : 'Thành viên';
-        document.getElementById('user-balance').innerText = vnd(u.bal);
-      }
-      renderShop();
-    }
-
-    function renderShop() {
-      const q = (document.getElementById('f-search')?.value || '').toLowerCase();
-      const rk = document.getElementById('f-rank')?.value || 'all';
-      const pr = document.getElementById('f-price')?.value || 'all';
-      const allAvail = get(K.A).filter(a => !a.sold);
-      document.getElementById('stat-avail').innerText = allAvail.length;
-
-      const list = allAvail.filter(a => {
-        if (q && !(a.title + ' ' + a.skins + ' ' + a.id).toLowerCase().includes(q)) return false;
-        if (rk !== 'all' && a.rank !== rk) return false;
-        if (pr === 'low' && a.price >= 200000) return false;
-        if (pr === 'mid' && (a.price < 200000 || a.price > 500000)) return false;
-        if (pr === 'high' && a.price <= 500000) return false;
-        return true;
+    function initTabs() {
+      const tabs = document.getElementById("tabs");
+      Object.keys(data).forEach(subj => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (subj === currentSubj ? " active" : "");
+        btn.textContent = subj;
+        btn.onclick = () => selectSubj(subj);
+        tabs.appendChild(btn);
       });
-
-      document.getElementById('accounts-grid').innerHTML = list.map(a => `
-        <div class="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-3.5 flex flex-col justify-between gap-3 transition shadow-xl">
-          <div class="space-y-2.5">
-            ${accThumb(a)}
-            <div>
-              <div class="flex items-center justify-between text-[10px] mb-1">
-                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-black">#${a.id} • ${a.rank}</span>
-                <span class="text-amber-400 font-bold"><i class="fas fa-shield-alt mr-1"></i>Bảo hành</span>
-              </div>
-              <h3 class="font-extrabold text-sm text-white leading-snug">${a.title}</h3>
-              <p class="text-[11px] text-slate-400 mt-1"><i class="fas fa-box-open text-emerald-400 mr-1"></i>${a.skins}</p>
-            </div>
-          </div>
-          <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-base font-black text-emerald-400">${vnd(a.price)}</span>
-            <button onclick="buyAcc('${a.id}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-400 text-slate-950 font-black text-xs hover:opacity-90 active:scale-95 transition">MUA NGAY</button>
-          </div>
-        </div>
-      `).join('') || '<div class="col-span-full text-center py-10 text-slate-500 text-xs">Không tìm thấy tài khoản nào phù hợp.</div>';
+      renderSubj();
     }
 
-    function buyAcc(id) {
-      const u = curr();
-      if (!u) return openAuth('login');
-      const accs = get(K.A);
-      const a = accs.find(x => x.id === id && !x.sold);
-      if (!a) return toast('Acc này vừa có người mua mất rồi!', true);
-      if (u.bal < a.price) { toast('Số dư không đủ, nạp thêm tiền đi!', true); return go('topup'); }
-      if (!confirm(`Xác nhận mua "${a.title}" với giá ${vnd(a.price)}?`)) return;
-
-      const users = get(K.U);
-      const uObj = users.find(x => x.u === u.u);
-      uObj.bal -= a.price;
-      a.sold = true;
-      const item = { id: a.id, title: a.title, user: a.user, pass: a.pass, type: 'Shop Mua', vip: true, time: new Date().toLocaleString('vi-VN') };
-      uObj.bought.unshift(item);
-      set(K.U, users); set(K.A, accs);
-      renderAll();
-      showRewardModal('MUA ACC THÀNH CÔNG!', 'Tài khoản đã được lưu vào mục Đã Mua.', [item], true);
+    function selectSubj(subj) {
+      currentSubj = subj; qIdx = 0;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.textContent === subj));
+      renderSubj();
     }
 
-    // ===== VÒNG QUAY (USER: 1/100000 | ADMIN: 50/50) =====
-    function drawWheel() {
-      const canvas = document.getElementById('wheel-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const cx = 150, cy = 150, r = 148, step = (Math.PI * 2) / WHEEL_SLICES.length;
-      WHEEL_SLICES.forEach((s, i) => {
-        const start = i * step - Math.PI / 2;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, r, start, start + step);
-        ctx.closePath();
-        ctx.fillStyle = s.bg;
-        ctx.fill();
-        ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(start + step / 2);
-        ctx.textAlign = 'right';
-        ctx.fillStyle = s.fg;
-        ctx.font = 'bold 11px sans-serif';
-        ctx.fillText(s.label, r - 12, 4);
-        ctx.restore();
-      });
+    function renderSubj() {
+      document.getElementById("subj-title").textContent = "Trọng tâm môn " + currentSubj;
+      document.getElementById("formula-list").innerHTML = data[currentSubj].notes.map(n => `<li>${n}</li>`).join("");
+      renderQuiz();
     }
 
-    function doSpinWheel(count = 1) {
-      if (isSpinning) return;
-      const u = curr();
-      if (!u) return openAuth('login');
-      const cost = count * 20000;
-      if (u.bal < cost) { toast(`Cần ${vnd(cost)} để quay ${count} vòng!`, true); return go('topup'); }
-
-      isSpinning = true;
-      ['btn-spin-1', 'btn-spin-10'].forEach(id => {
-        const b = document.getElementById(id);
-        b.disabled = true; b.classList.add('opacity-50');
-      });
-
-      const users = get(K.U);
-      users.find(x => x.u === u.u).bal -= cost;
-      set(K.U, users);
-      renderAll();
-
-      const vipRate = getVipRate(u);
-      const now = new Date().toLocaleString('vi-VN');
-      const results = [];
-      for (let i = 0; i < count; i++) {
-        const isVip = Math.random() < vipRate;
-        results.push(isVip ? {
-          id: 'VIP' + Math.floor(100 + Math.random() * 899),
-          title: 'ACC VIP M7 Spectrum + Dark Star',
-          user: 'df_vip_' + Math.floor(1000 + Math.random() * 8999),
-          pass: 'Vip@' + Math.floor(1000 + Math.random() * 8999),
-          type: count === 10 ? 'Quay X10 (VIP)' : 'Vòng Quay VIP',
-          vip: true,
-          time: now
-        } : {
-          id: 'NOR' + Math.floor(100 + Math.random() * 899),
-          title: 'Acc Delta Force Thường / Cùi',
-          user: 'df_cui_' + Math.floor(1000 + Math.random() * 8999),
-          pass: 'Cui@' + Math.floor(1000 + Math.random() * 8999),
-          type: count === 10 ? 'Quay X10' : 'Vòng Quay Thường',
-          vip: false,
-          time: now
-        });
-      }
-
-      const vipCount = results.filter(r => r.vip).length;
-      const hasVip = vipCount > 0;
-      const idx = hasVip ? 0 : (1 + Math.floor(Math.random() * 9));
-
-      const sliceDeg = 360 / WHEEL_SLICES.length;
-      const targetCenter = idx * sliceDeg + sliceDeg / 2;
-      const jitter = (Math.random() - 0.5) * 16;
-      const desiredMod = (360 - targetCenter + jitter + 360) % 360;
-      const currentMod = wheelRot % 360;
-      const delta = (desiredMod - currentMod + 360) % 360;
-      wheelRot += 360 * 5 + delta;
-
-      document.getElementById('wheel-canvas').style.transform = `rotate(${wheelRot}deg)`;
-
-      setTimeout(() => {
-        const users2 = get(K.U);
-        const uObj = users2.find(x => x.u === u.u);
-        uObj.bought = [...results, ...(uObj.bought || [])];
-        set(K.U, users2);
-
-        const spins = get(K.S);
-        const newLogs = results.map(r => ({ user: u.u, title: r.title, vip: r.vip, time: now }));
-        set(K.S, [...newLogs, ...spins].slice(0, 30));
-
-        renderSpinHistory();
-        const modalTitle = count === 10
-          ? (hasVip ? `🔥 QUAY X10 NỔ ${vipCount} ACC VIP!` : '🛡️ KẾT QUẢ QUAY 10 VÒNG')
-          : (hasVip ? '🎉 NỔ HŨ ACC VIP!' : '🛡️ TRÚNG ACC THƯỜNG');
-        const modalSub = count === 10
-          ? `Trúng ${vipCount} Acc VIP & ${10 - vipCount} Acc Thường (Đã lưu vào Đã Mua)`
-          : 'Tài khoản đã được lưu vào mục Đã Mua';
-
-        showRewardModal(modalTitle, modalSub, results, hasVip);
-        isSpinning = false;
-        ['btn-spin-1', 'btn-spin-10'].forEach(id => {
-          const b = document.getElementById(id);
-          b.disabled = false; b.classList.remove('opacity-50');
-        });
-      }, 4100);
+    function renderQuiz() {
+      const item = data[currentSubj].quiz[qIdx];
+      document.getElementById("quiz-q").textContent = item.q;
+      document.getElementById("quiz-res").textContent = "";
+      document.getElementById("quiz-opts").innerHTML = item.opts.map((o, i) =>
+        `<button class="quiz-opt" onclick="checkAns(${i})">${o}</button>`
+      ).join("");
     }
 
-    function renderSpinHistory() {
-      const spins = get(K.S);
-      document.getElementById('spin-history').innerHTML = spins.map(s => `
-        <div class="bg-slate-950 p-3 rounded-xl border ${s.vip ? 'border-amber-500/40' : 'border-slate-800'} flex justify-between items-center text-xs">
-          <div>
-            <b class="${s.vip ? 'text-amber-400' : 'text-slate-200'}">${s.user}</b>
-            <p class="text-[11px] text-slate-400">${s.title}</p>
-          </div>
-          <span class="text-[10px] text-slate-500">${s.time.split(' ')[0]}</span>
-        </div>
-      `).join('') || '<p class="text-slate-500 text-xs text-center py-6">Chưa có lượt quay nào.</p>';
+    function checkAns(i) {
+      const ans = data[currentSubj].quiz[qIdx].ans;
+      const res = document.getElementById("quiz-res");
+      if (i === ans) { res.style.color = "var(--ok)"; res.textContent = "Đúng rồi, cũng có não đấy."; }
+      else { res.style.color = "var(--err)"; res.textContent = "Sai bét. Đáp án đúng là: " + data[currentSubj].quiz[qIdx].opts[ans]; }
     }
 
-    // ===== TÚI MÙ (USER: 1/100000 SIÊU VIP | ADMIN: 50/50) =====
-    function renderBags() {
-      document.getElementById('bag-grid').innerHTML = BLIND_BAGS.map(b => `
-        <div class="bg-slate-900 border ${b.border} rounded-3xl p-4 flex flex-col justify-between gap-4 shadow-xl hover:-translate-y-1 transition">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-slate-950 border ${b.border} ${b.text}">${b.tag}</span>
-              <span class="text-xs font-black ${b.text}">${vnd(b.price)}</span>
-            </div>
-            <div class="h-28 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center relative overflow-hidden">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${b.grad} text-slate-950 flex items-center justify-center text-2xl font-black shadow-lg">
-                <i class="fas fa-gift"></i>
-              </div>
-              <div class="text-xs font-black text-white mt-2 tracking-wide">${b.name}</div>
-            </div>
-            <ul class="space-y-1.5 text-[11px] text-slate-300">
-              ${b.perks.map(p => `<li class="flex items-start gap-1.5"><i class="fas fa-check ${b.text} mt-0.5 text-[10px]"></i><span>${p}</span></li>`).join('')}
-            </ul>
-          </div>
-          <button onclick="openBlindBag('${b.id}')" class="w-full py-3 rounded-xl bg-gradient-to-r ${b.grad} text-slate-950 font-black text-xs shadow-lg hover:opacity-90 active:scale-95 transition">
-            XÉ TÚI NGAY (${vnd(b.price)})
-          </button>
-        </div>
-      `).join('');
+    function nextQuiz() {
+      qIdx = (qIdx + 1) % data[currentSubj].quiz.length;
+      renderQuiz();
     }
 
-    function openBlindBag(bagId) {
-      if (isOpeningBag) return;
-      const u = curr();
-      if (!u) return openAuth('login');
-      const bag = BLIND_BAGS.find(x => x.id === bagId);
-      if (!bag) return;
-      if (u.bal < bag.price) { toast(`Không đủ ${vnd(bag.price)} để xé ${bag.name}!`, true); return go('topup'); }
+    // Pomodoro
+    let time = 1500, interval = null;
+    function updateTimer() {
+      const m = String(Math.floor(time / 60)).padStart(2, "0");
+      const s = String(time % 60).padStart(2, "0");
+      document.getElementById("timer").textContent = `${m}:${s}`;
+    }
+    function startTimer() {
+      if (interval) return;
+      interval = setInterval(() => {
+        if (time > 0) { time--; updateTimer(); }
+        else { clearInterval(interval); interval = null; alert("Hết giờ! Nghỉ tay tí đi."); }
+      }, 1000);
+    }
+    function resetTimer() { clearInterval(interval); interval = null; time = 1500; updateTimer(); }
 
-      isOpeningBag = true;
-      const users = get(K.U);
-      users.find(x => x.u === u.u).bal -= bag.price;
-      set(K.U, users);
-      renderAll();
-
-      document.getElementById('bag-anim-text').innerText = `ĐANG XÉ ${bag.name}...`;
-      document.getElementById('bag-anim-modal').classList.remove('hidden');
-
-      setTimeout(() => {
-        closeModal('bag-anim-modal');
-        const svipRate = getVipRate(u);
-        const roll = Math.random();
-        let tier = 'norm', pool = bag.normPool, isVip = false;
-        if (roll < svipRate) {
-          tier = 'svip'; pool = bag.svipPool; isVip = true;
-        } else if (roll < svipRate + bag.ngonRate * (1 - svipRate)) {
-          tier = 'ngon'; pool = bag.ngonPool;
-        }
-
-        const title = pool[Math.floor(Math.random() * pool.length)];
-        const now = new Date().toLocaleString('vi-VN');
-        const item = {
-          id: 'TM' + Math.floor(100 + Math.random() * 899),
-          title: title,
-          user: (tier === 'svip' ? 'df_svip_' : (tier === 'ngon' ? 'df_ngon_' : 'df_tm_')) + Math.floor(1000 + Math.random() * 8999),
-          pass: (tier === 'svip' ? 'SVip@' : 'Delta@') + Math.floor(1000 + Math.random() * 8999),
-          type: bag.name + (tier === 'svip' ? ' (SIÊU VIP)' : ''),
-          vip: isVip,
-          time: now
-        };
-
-        const users2 = get(K.U);
-        users2.find(x => x.u === u.u).bought.unshift(item);
-        set(K.U, users2);
-
-        const logs = get(K.B);
-        logs.unshift({ user: u.u, bag: bag.name, title: item.title, vip: isVip, time: now });
-        set(K.B, logs.slice(0, 20));
-
-        renderBagHistory();
-        const hdr = tier === 'svip' ? `🔥 NỔ SIÊU VIP TỪ ${bag.name}!` : (tier === 'ngon' ? `✨ XÉ ${bag.name} TRÚNG ACC NGON!` : `🎁 MỞ ${bag.name} THÀNH CÔNG`);
-        showRewardModal(hdr, 'Đã lưu tài khoản vào mục Đã Mua.', [item], isVip);
-        isOpeningBag = false;
-      }, 1100);
+    // Todo LocalStorage
+    let todos = JSON.parse(localStorage.getItem("lop10_todos") || "[]");
+    function renderTodos() {
+      document.getElementById("todo-list").innerHTML = todos.map((t, i) =>
+        `<div class="todo-item"><span>${t}</span><button onclick="delTodo(${i})">X</button></div>`
+      ).join("");
+    }
+    function addTodo() {
+      const inp = document.getElementById("todo-input");
+      if (!inp.value.trim()) return;
+      todos.push(inp.value.trim());
+      localStorage.setItem("lop10_todos", JSON.stringify(todos));
+      inp.value = ""; renderTodos();
+    }
+    function delTodo(i) {
+      todos.splice(i, 1);
+      localStorage.setItem("lop10_todos", JSON.stringify(todos));
+      renderTodos();
     }
 
-    function renderBagHistory() {
-      const logs = get(K.B);
-      document.getElementById('bag-history').innerHTML = logs.map(l => `
-        <div class="bg-slate-950 p-3 rounded-xl border ${l.vip ? 'border-amber-500/50' : 'border-slate-800'} flex justify-between items-center text-xs gap-2">
-          <div>
-            <b class="${l.vip ? 'text-amber-400' : 'text-slate-200'}">${l.user}</b> <span class="text-[10px] text-slate-500">(${l.bag})</span>
-            <p class="text-[11px] text-slate-400">${l.title}</p>
-          </div>
-          <span class="text-[10px] text-slate-500 shrink-0">${l.time.split(' ')[0]}</span>
-        </div>
-      `).join('') || '<p class="col-span-full text-slate-500 text-xs text-center py-5">Chưa ai xé túi mù.</p>';
-    }
-
-    // ===== LẬT THẺ (USER: 1/100000 ACC NGON | ADMIN: 50/50) =====
-    function resetCards() {
-      cardLocked = false;
-      const labels = ['THẺ #1', 'THẺ #2', 'THẺ #3', 'THẺ #4', 'THẺ #5', 'THẺ #6'];
-      document.getElementById('card-grid').innerHTML = labels.map((lb, i) => `
-        <div id="pick-card-${i}" onclick="pickCard(${i})" class="perspective h-44 cursor-pointer group">
-          <div class="card-inner">
-            <div class="card-face rounded-3xl bg-gradient-to-br from-slate-900 via-sky-950/60 to-slate-900 border-2 border-sky-500/30 group-hover:border-sky-400 flex flex-col items-center justify-center gap-2 shadow-xl transition">
-              <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/40 text-sky-400 flex items-center justify-center text-2xl group-hover:scale-110 transition">
-                <i class="fas fa-question"></i>
-              </div>
-              <div class="text-xs font-black text-white tracking-widest">${lb}</div>
-              <span class="text-[10px] font-bold text-sky-400">Bấm để lật (50K)</span>
-            </div>
-            <div id="pick-back-${i}" class="card-face card-back rounded-3xl bg-slate-950 border-2 border-slate-700 p-4 flex flex-col items-center justify-center text-center gap-1.5 shadow-xl"></div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function rollCardTier(u, isDummy = false) {
-      const ngonRate = isDummy ? 0.20 : getVipRate(u);
-      const r = Math.random();
-      if (r < ngonRate) return {
-        tier: 'ngon', badge: 'ACC NGON ★', vip: true,
-        border: 'border-amber-400', text: 'text-amber-400', icon: '👑',
-        titles: ['Acc Ngon M7 Spectrum + 15M Tekniq', 'Acc Ngon General Full Đồ Đỏ', 'Acc Ngon M4A1 Cyber + Dao Hiếm']
-      };
-      if (r < ngonRate + 0.35 * (1 - ngonRate)) return {
-        tier: 'normal', badge: 'ACC BÌNH THƯỜNG', vip: false,
-        border: 'border-emerald-400', text: 'text-emerald-400', icon: '🎯',
-        titles: ['Acc Bình Thường Colonel + 5M Tekniq', 'Acc Bình Thường SCAR-H + Full Map', 'Acc Bình Thường Platinum Trắng Info']
-      };
-      return {
-        tier: 'cui', badge: 'ACC CÙI', vip: false,
-        border: 'border-slate-600', text: 'text-slate-400', icon: '🛡️',
-        titles: ['Acc Cùi Tân Thủ Level 10', 'Acc Cùi Cơ Bản + 500K Tekniq', 'Acc Cùi Trắng Tinh Chưa Cày']
-      };
-    }
-
-    function pickCard(chosenIdx) {
-      if (cardLocked) return toast('Bấm "Xáo Thẻ Mới" để chơi lượt tiếp theo!', true);
-      const u = curr();
-      if (!u) return openAuth('login');
-      const cost = 50000;
-      if (u.bal < cost) { toast('Cần 50.000đ để lật thẻ!', true); return go('topup'); }
-
-      cardLocked = true;
-      const users = get(K.U);
-      users.find(x => x.u === u.u).bal -= cost;
-      set(K.U, users);
-      renderAll();
-
-      const res = rollCardTier(u, false);
-      const title = res.titles[Math.floor(Math.random() * res.titles.length)];
-      const now = new Date().toLocaleString('vi-VN');
-      const item = {
-        id: 'LT' + Math.floor(100 + Math.random() * 899),
-        title: title,
-        user: `df_${res.tier}_` + Math.floor(1000 + Math.random() * 8999),
-        pass: 'Card@' + Math.floor(1000 + Math.random() * 8999),
-        type: 'Lật Thẻ (' + res.badge + ')',
-        vip: res.vip,
-        time: now
-      };
-
-      const backEl = document.getElementById('pick-back-' + chosenIdx);
-      backEl.className = `card-face card-back rounded-3xl bg-slate-900 border-2 ${res.border} p-4 flex flex-col items-center justify-center text-center gap-1.5 shadow-2xl`;
-      backEl.innerHTML = `<div class="text-3xl">${res.icon}</div><div class="text-xs font-black ${res.text}">${res.badge}</div><div class="text-[11px] text-white font-bold leading-snug">${title}</div><span class="text-[9px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">BẠN ĐÃ CHỌN</span>`;
-      document.getElementById('pick-card-' + chosenIdx).classList.add('card-flipped');
-
-      setTimeout(() => {
-        for (let i = 0; i < 6; i++) {
-          if (i === chosenIdx) continue;
-          const dummy = rollCardTier(u, true);
-          const b = document.getElementById('pick-back-' + i);
-          b.className = `card-face card-back rounded-3xl bg-slate-950/90 border border-slate-800 p-4 flex flex-col items-center justify-center text-center gap-1 opacity-55`;
-          b.innerHTML = `<div class="text-2xl">${dummy.icon}</div><div class="text-[11px] font-black ${dummy.text}">${dummy.badge}</div><div class="text-[10px] text-slate-400">Không chọn</div>`;
-          document.getElementById('pick-card-' + i).classList.add('card-flipped');
-        }
-      }, 650);
-
-      const users2 = get(K.U);
-      users2.find(x => x.u === u.u).bought.unshift(item);
-      set(K.U, users2);
-
-      const logs = get(K.CD);
-      logs.unshift({ user: u.u, badge: res.badge, title: title, tier: res.tier, time: now });
-      set(K.CD, logs.slice(0, 20));
-      renderCardHistory();
-
-      setTimeout(() => {
-        showRewardModal(`🃏 LẬT TRÚNG ${res.badge}!`, 'Tài khoản đã được lưu vào mục Đã Mua.', [item], res.vip);
-      }, 900);
-    }
-
-    function renderCardHistory() {
-      const logs = get(K.CD);
-      document.getElementById('card-history').innerHTML = logs.map(l => {
-        const cls = l.tier === 'ngon' ? 'border-amber-500/50 text-amber-400' : (l.tier === 'normal' ? 'border-emerald-500/40 text-emerald-400' : 'border-slate-800 text-slate-300');
-        return `<div class="bg-slate-950 p-3 rounded-xl border ${cls.split(' ')[0]} flex justify-between items-center text-xs gap-2">
-          <div>
-            <b class="${cls.split(' ')[1]}">${l.user}</b> <span class="text-[10px] text-slate-500">(${l.badge})</span>
-            <p class="text-[11px] text-slate-400">${l.title}</p>
-          </div>
-          <span class="text-[10px] text-slate-500 shrink-0">${l.time.split(' ')[0]}</span>
-        </div>`;
-      }).join('') || '<p class="col-span-full text-slate-500 text-xs text-center py-5">Chưa có ai lật thẻ.</p>';
-    }
-
-    // ===== REWARD MODAL CHUNG =====
-    function showRewardModal(title, sub, items, isVip) {
-      document.getElementById('rw-icon').innerText = isVip ? '🏆' : '🎮';
-      document.getElementById('rw-title').innerText = title;
-      document.getElementById('rw-title').className = `text-base font-black ${isVip ? 'text-amber-400' : 'text-emerald-400'}`;
-      document.getElementById('rw-sub').innerText = sub || '';
-      document.getElementById('rw-list').innerHTML = items.map((x, idx) => `
-        <div class="bg-slate-950 border ${x.vip ? 'border-amber-500/50' : 'border-slate-800'} rounded-2xl p-3 text-xs space-y-1.5">
-          <div class="flex justify-between items-center gap-2">
-            <b class="${x.vip ? 'text-amber-400' : 'text-emerald-400'}">${items.length > 1 ? `#${idx + 1} • ` : ''}${x.title}</b>
-            ${x.vip ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 text-[9px] font-black shrink-0">VIP</span>' : ''}
-          </div>
-          <div class="flex justify-between items-center bg-slate-900 px-2.5 py-1.5 rounded-lg">
-            <span class="text-slate-400">User: <b class="text-white ml-1">${x.user}</b></span>
-            <button onclick="copyText('${x.user}')" class="text-emerald-400"><i class="fas fa-copy"></i></button>
-          </div>
-          <div class="flex justify-between items-center bg-slate-900 px-2.5 py-1.5 rounded-lg">
-            <span class="text-slate-400">Pass: <b class="text-amber-400 ml-1">${x.pass}</b></span>
-            <button onclick="copyText('${x.pass}')" class="text-emerald-400"><i class="fas fa-copy"></i></button>
-          </div>
-        </div>
-      `).join('');
-      document.getElementById('reward-modal').classList.remove('hidden');
-    }
-
-    // ===== NẠP TIỀN VIETQR =====
-    function setAmt(n) { document.getElementById('topup-amount').value = n; updateQR(); }
-
-    function updateQR() {
-      const u = curr();
-      const memo = 'NAPTIEN ' + (u ? u.u.toUpperCase() : 'USER');
-      const val = parseInt(document.getElementById('topup-amount').value) || 0;
-      const amt = (val >= 50000 && val <= 1000000000) ? val : 0;
-      document.getElementById('qr-img').src = `https://img.vietqr.io/image/MB-0399922379-compact2.png?amount=${amt}&addInfo=${encodeURIComponent(memo)}&accountName=DINH%20HOANG%20MANH`;
-    }
-
-    function doCreateTopup(e) {
-      e.preventDefault();
-      const u = curr();
-      const amt = parseInt(document.getElementById('topup-amount').value);
-      if (isNaN(amt) || amt < 50000 || amt > 1000000000) return toast('Số tiền phải từ 50.000đ đến 1.000.000.000đ!', true);
-
-      const topups = get(K.T);
-      const isAdm = u.role === 'admin';
-      topups.unshift({
-        id: 'TP' + Math.floor(1000 + Math.random() * 8999),
-        user: u.u, amount: amt, status: isAdm ? 'approved' : 'pending',
-        time: new Date().toLocaleString('vi-VN')
-      });
-      set(K.T, topups);
-
-      if (isAdm) {
-        const users = get(K.U);
-        users.find(x => x.u === u.u).bal += amt;
-        set(K.U, users);
-        renderAll();
-        toast(`Admin nạp thẳng +${vnd(amt)} thành công!`);
-      } else {
-        toast('Đã tạo lệnh nạp! Vui lòng chờ Admin xác nhận.');
-      }
-      e.target.reset();
-      updateQR();
-      renderTopupHistory();
-    }
-
-    function renderTopupHistory() {
-      const u = curr();
-      const list = get(K.T).filter(x => x.user === u.u);
-      document.getElementById('topup-history').innerHTML = list.map(t => {
-        const badge = t.status === 'pending'
-          ? '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold">Chờ duyệt</span>'
-          : (t.status === 'approved'
-            ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">Thành công</span>'
-            : '<span class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 font-bold">Từ chối</span>');
-        return `<div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
-          <div><b class="text-white">${vnd(t.amount)}</b> <span class="text-slate-500 text-[10px]">• #${t.id}</span><div class="text-[10px] text-slate-500 mt-0.5">${t.time}</div></div>
-          ${badge}
-        </div>`;
-      }).join('') || '<p class="text-slate-500 text-xs text-center py-4">Chưa có giao dịch nào.</p>';
-    }
-
-    function renderHistory() {
-      const u = curr();
-      document.getElementById('purchased-logs').innerHTML = (u.bought || []).map(x => `
-        <div class="bg-slate-950 p-4 rounded-2xl border ${x.vip ? 'border-amber-500/40' : 'border-emerald-500/30'} text-xs space-y-2">
-          <div class="flex justify-between items-center gap-2">
-            <span class="font-black ${x.vip ? 'text-amber-400' : 'text-emerald-400'}">#${x.id} • ${x.title}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-900 text-slate-400 shrink-0">${x.type}</span>
-          </div>
-          <div class="flex justify-between bg-slate-900 px-3 py-2 rounded-xl">
-            <span class="text-slate-400">User: <b class="text-white ml-1">${x.user}</b></span>
-            <button onclick="copyText('${x.user}')" class="text-emerald-400 font-bold"><i class="fas fa-copy"></i></button>
-          </div>
-          <div class="flex justify-between bg-slate-900 px-3 py-2 rounded-xl">
-            <span class="text-slate-400">Pass: <b class="text-amber-400 ml-1">${x.pass}</b></span>
-            <button onclick="copyText('${x.pass}')" class="text-emerald-400 font-bold"><i class="fas fa-copy"></i></button>
-          </div>
-        </div>
-      `).join('') || '<p class="col-span-full text-slate-500 text-xs text-center py-8">Chưa có tài khoản nào.</p>';
-    }
-
-    // ===== ADMIN =====
-    function switchAdmTab(tab) {
-      ['topups', 'accs', 'users'].forEach(t => {
-        document.getElementById('adm-panel-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('admtab-' + t).className = t === tab
-          ? 'px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs'
-          : 'px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 font-bold text-xs';
-      });
-      renderAdmin();
-    }
-
-    function renderAdmin() {
-      const topups = get(K.T);
-      document.getElementById('admin-topup-list').innerHTML = topups.map(t => `
-        <div class="bg-slate-950 p-3.5 rounded-2xl border ${t.status === 'pending' ? 'border-amber-500/40' : 'border-slate-800'} flex flex-wrap justify-between items-center gap-2">
-          <div>
-            <b class="text-white">${t.user}</b> nạp <b class="text-emerald-400">${vnd(t.amount)}</b>
-            <span class="text-slate-500 text-[10px] ml-1">(#${t.id} • ${t.time})</span>
-          </div>
-          ${t.status === 'pending' ? `
-            <div class="flex gap-2">
-              <button onclick="actTopup('${t.id}', true)" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-black">DUYỆT</button>
-              <button onclick="actTopup('${t.id}', false)" class="px-3 py-1.5 rounded-lg bg-red-500 text-white font-black">TỪ CHỐI</button>
-            </div>
-          ` : `<span class="font-bold ${t.status === 'approved' ? 'text-emerald-400' : 'text-red-400'}">${t.status === 'approved' ? 'Đã duyệt' : 'Đã hủy'}</span>`}
-        </div>
-      `).join('') || '<p class="text-slate-500 text-center py-4">Chưa có lệnh nạp nào.</p>';
-
-      document.getElementById('admin-acc-list').innerHTML = get(K.A).map(a => `
-        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-between items-center gap-2">
-          <div>
-            <b class="text-white">#${a.id} ${a.title}</b> ${a.sold ? '<span class="text-red-400 font-bold">(Đã bán)</span>' : '<span class="text-emerald-400 font-bold">(Đang bán)</span>'}
-            <div class="text-[11px] text-slate-400">${vnd(a.price)} • ${a.rank}</div>
-          </div>
-          <button onclick="delAcc('${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/20 text-red-400 font-bold hover:bg-red-500/30"><i class="fas fa-trash"></i></button>
-        </div>
-      `).join('');
-
-      document.getElementById('admin-user-list').innerHTML = get(K.U).map(u => `
-        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-wrap justify-between items-center gap-2">
-          <div><b class="text-white">${u.u}</b> <span class="text-[10px] text-slate-400">(${u.role})</span> • Số dư: <b class="text-emerald-400">${vnd(u.bal)}</b></div>
-          <div class="flex gap-1.5">
-            <button onclick="adjBal('${u.u}', 100000)" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold">+100K</button>
-            <button onclick="adjBal('${u.u}', -100000)" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400 font-bold">-100K</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function actTopup(id, ok) {
-      const topups = get(K.T);
-      const t = topups.find(x => x.id === id);
-      if (!t || t.status !== 'pending') return;
-      t.status = ok ? 'approved' : 'rejected';
-      if (ok) {
-        const users = get(K.U);
-        const u = users.find(x => x.u === t.user);
-        if (u) u.bal += t.amount;
-        set(K.U, users);
-      }
-      set(K.T, topups);
-      renderAll();
-      renderAdmin();
-      toast(ok ? `Đã duyệt +${vnd(t.amount)} cho ${t.user}` : `Đã từ chối đơn #${id}`, !ok);
-    }
-
-    function doAddAcc(e) {
-      e.preventDefault();
-      const accs = get(K.A);
-      accs.unshift({
-        id: Math.floor(200 + Math.random() * 799).toString(),
-        title: document.getElementById('adm-title').value.trim(),
-        price: parseInt(document.getElementById('adm-price').value),
-        rank: document.getElementById('adm-rank').value,
-        skins: document.getElementById('adm-skins').value.trim(),
-        user: document.getElementById('adm-user').value.trim(),
-        pass: document.getElementById('adm-pass').value.trim(),
-        sold: false,
-        color: '#10b981'
-      });
-      set(K.A, accs);
-      e.target.reset();
-      renderAll();
-      renderAdmin();
-      toast('Đã đăng bán acc mới lên shop!');
-    }
-
-    function delAcc(id) {
-      set(K.A, get(K.A).filter(x => x.id !== id));
-      renderAll();
-      renderAdmin();
-      toast('Đã xóa acc #' + id);
-    }
-
-    function adjBal(uname, delta) {
-      const users = get(K.U);
-      const u = users.find(x => x.u === uname);
-      if (!u) return;
-      u.bal = Math.max(0, u.bal + delta);
-      set(K.U, users);
-      renderAll();
-      renderAdmin();
-      toast(`Đã cập nhật số dư cho ${uname}`);
-    }
-
-    init();
+    initTabs(); renderTodos();
   </script>
 </body>
 </html>
